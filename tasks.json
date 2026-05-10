@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "description": "clean the room",
+    "status": "in-progress",
+    "createdAt": "2026-05-06 22:14:59",
+    "updatedAt": "2026-05-07 20:42:44"
+  },
+  {
+    "id": 2,
+    "description": "cut your hair",
+    "status": "todo",
+    "createdAt": "2026-05-10 12:59:59",
+    "updatedAt": "2026-05-10 12:59:59"
+  },
+  {
+    "id": 3,
+    "description": "go for a walk",
+    "status": "todo",
+    "createdAt": "2026-05-10 13:00:32",
+    "updatedAt": "2026-05-10 13:00:32"
+  }
+]
