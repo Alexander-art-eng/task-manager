@@ -21,6 +21,11 @@ def list_tasks(status_filter=None) -> None:
     tasks = load_tasks()
     if not tasks:
         print("No tasks found.")
+        return
+    tasks_status = [task["status"] for task in tasks]
+    if status_filter and status_filter not in tasks_status:
+        print(f"No tasks found with status '{status_filter}'.")
+        return
     if status_filter:
         tasks = [task for task in tasks if task["status"] == status_filter]
 
