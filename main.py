@@ -1,5 +1,11 @@
 import sys
-from services.task_services import add_task, list_tasks, delete_task, update_task
+from services.task_services import (
+    add_task,
+    list_tasks,
+    delete_task,
+    update_task,
+    mark_task,
+)
 
 
 def handle_add_command(args: list) -> None:
@@ -48,11 +54,28 @@ def handle_update_command(args: list) -> None:
         print("Invalid task ID. Please provide a numeric value.")
 
 
+def handle_mark_command(args: list) -> None:
+    """Handles the 'mark' command to update a task's status."""
+    if len(args) < 2:
+        print("Task ID and new status are required for marking")
+        return
+    try:
+        task_id = int(args[0])
+        new_status = args[1].lower()
+        if new_status not in ["todo", "in-progress", "done"]:
+            print("Invalid status. Use 'todo', 'in-progress', or 'done'.")
+            return
+        mark_task(task_id, new_status)
+    except ValueError:
+        print("Invalid task ID. Please provide a numeric value.")
+
+
 COMMANDS = {
     "add": handle_add_command,
     "list": handle_list_command,
     "delete": handle_delete_command,
     "update": handle_update_command,
+    "mark": handle_mark_command,
 }
 
 

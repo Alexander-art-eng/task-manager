@@ -53,3 +53,18 @@ def update_task(task_id: int, new_task: str) -> None:
             save_tasks(tasks)
             print(f"Task with ID {task_id} has been updated to '{new_task}'.")
             return
+
+
+def mark_task(task_id: int, new_status: str) -> None:
+    """Updates the status of a task by its ID."""
+    tasks = load_tasks()
+    for task in tasks:
+        available_task_ids = [task["id"] for task in tasks]
+        if task_id not in available_task_ids:
+            print(f"Task with ID {task_id} not found.")
+            return
+        if task["id"] == task_id:
+            task["status"] = new_status
+            save_tasks(tasks)
+            print(f"Task with ID {task_id} has been marked as '{new_status}'.")
+            return
