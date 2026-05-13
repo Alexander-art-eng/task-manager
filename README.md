@@ -87,6 +87,9 @@ python main.py <command> [arguments]
 - Mark a task status:
   ```bash
   python main.py mark 3 done
+  python main.py mark 3 in-progress
+  python main.py mark 3 todo
+
   ```
 
 ## Notes
