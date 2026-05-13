@@ -26,3 +26,14 @@ def list_tasks(status_filter=None) -> None:
 
     for task in tasks:
         print(f"  - [{task['id']}] {task['description']} ({task['status']})")
+
+def delete_task(task_id: int) -> None:
+    """Deletes a task by its ID."""
+    tasks = load_tasks()
+    task_ids = [task["id"] for task in tasks]
+    if task_id not in task_ids:
+        print(f"Task with ID {task_id} not found.")
+        return
+    tasks = [task for task in tasks if task["id"] != task_id]
+    save_tasks(tasks)
+    print(f"Task with ID {task_id} has been deleted.")

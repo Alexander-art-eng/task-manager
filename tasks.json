@@ -5,19 +5,5 @@
         "status": "todo",
         "created_at": "2026-05-12T21:46:30.595942",
         "updated_at": "2026-05-12T21:46:30.596377"
-    },
-    {
-        "id": 2,
-        "description": "Example task",
-        "status": "todo",
-        "created_at": "2026-05-12T22:25:54.457078",
-        "updated_at": "2026-05-12T22:25:54.457259"
-    },
-    {
-        "id": 3,
-        "description": "go to sleep",
-        "status": "todo",
-        "created_at": "2026-05-12T22:33:17.880556",
-        "updated_at": "2026-05-12T22:33:17.880962"
     }
 ]

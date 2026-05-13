@@ -1,8 +1,8 @@
 import sys
-from services.task_services import add_task, list_tasks
+from services.task_services import add_task, list_tasks, delete_task
 
 
-def handle_add_command(args):
+def handle_add_command(args: list) -> None:
     """Handles the 'add' command to add a new task."""
     if not args:
         print("Task description is required")
@@ -11,7 +11,7 @@ def handle_add_command(args):
     add_task(description)
 
 
-def handle_list_command(args):
+def handle_list_command(args: list) -> None:
     """Handles the 'list' command to display tasks."""
     if not args:
         list_tasks()
@@ -22,11 +22,24 @@ def handle_list_command(args):
         return
     list_tasks(status_filter=status_filter)
 
+def handle_delete_command(args: list) -> None:
+    """Handles the 'delete' command to remove a task by ID."""
+    if not args:
+        print("Task ID is required for deletion")
+        return
+    try:
+        task_id = int(args[0])
+        delete_task(task_id)
+    except ValueError:
+        print("Invalid task ID. Please provide a numeric value.")
 
-COMMANDS = {"add": handle_add_command, "list": handle_list_command}
+
+
+COMMANDS = {"add": handle_add_command, "list": handle_list_command, "delete": handle_delete_command}
 
 
 def main():
+    """Main function to parse command-line arguments and execute commands."""
     if len(sys.argv) < 2:
         print("No command provided")
         return
