@@ -2,7 +2,7 @@
     {
         "id": 1,
         "description": "clean the room",
-        "status": "todo",
+        "status": "in-progress",
         "created_at": "2026-05-12T21:46:30.595942",
         "updated_at": "2026-05-12T21:46:30.596377"
     }

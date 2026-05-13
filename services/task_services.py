@@ -30,10 +30,24 @@ def list_tasks(status_filter=None) -> None:
 def delete_task(task_id: int) -> None:
     """Deletes a task by its ID."""
     tasks = load_tasks()
-    task_ids = [task["id"] for task in tasks]
-    if task_id not in task_ids:
+    available_task_ids = [task["id"] for task in tasks]
+    if task_id not in available_task_ids:
         print(f"Task with ID {task_id} not found.")
         return
     tasks = [task for task in tasks if task["id"] != task_id]
     save_tasks(tasks)
     print(f"Task with ID {task_id} has been deleted.")
+
+def update_task_status(task_id: int, new_status: str) -> None:
+    """Updates the status of a task by its ID."""
+    tasks = load_tasks()
+    for task in tasks:
+        available_task_ids = [task["id"] for task in tasks]
+        if task_id not in available_task_ids:
+            print(f"Task with ID {task_id} not found.")
+            return
+        if task["id"] == task_id:
+            task["status"] = new_status
+            save_tasks(tasks)
+            print(f"Task with ID {task_id} has been updated to status '{new_status}'.")
+            return
