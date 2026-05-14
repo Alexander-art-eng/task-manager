@@ -11,8 +11,9 @@ def load_tasks() -> list:
         with open(FILE_NAME, "r", encoding="utf-8") as file:
             data = json.load(file)
             return data if isinstance(data, list) else []
-    except Exception as e:
-        print(f"Error loading tasks from file: {e}")
+    except Exception:
+        print("Error loading tasks from file. Starting with an empty task list.")
+        return []
 
 
 def save_tasks(tasks: list) -> None:
